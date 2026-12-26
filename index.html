@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PixelSRPG-Forge · 像素SRPG工坊 - 仓库导览</title>
+<style>
+  :root {
+    --bg: #1a1626;
+    --bg2: #252033;
+    --panel: #2e2740;
+    --border: #4a3f66;
+    --accent: #ffb347;
+    --accent2: #7ec8e3;
+    --green: #8fd14f;
+    --red: #e06060;
+    --text: #e8e2f5;
+    --muted: #a89fc4;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+    line-height: 1.7;
+    background-image:
+      linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .container { max-width: 1000px; margin: 0 auto; padding: 24px 20px 64px; }
+
+  /* ---------- 头部 ---------- */
+  header {
+    text-align: center;
+    padding: 48px 16px 32px;
+    border-bottom: 4px solid var(--border);
+    margin-bottom: 40px;
+  }
+  header h1 {
+    font-size: 2.2rem;
+    color: var(--accent);
+    text-shadow: 3px 3px 0 #7a4a00;
+    letter-spacing: 2px;
+  }
+  header .subtitle { color: var(--muted); margin-top: 10px; font-size: 1rem; }
+  .badges { margin-top: 16px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .badge {
+    background: var(--panel);
+    border: 2px solid var(--border);
+    padding: 4px 14px;
+    font-size: .85rem;
+    color: var(--accent2);
+  }
+
+  /* ---------- 通用区块 ---------- */
+  section { margin-bottom: 44px; }
+  h2 {
+    font-size: 1.35rem;
+    color: var(--accent);
+    border-left: 6px solid var(--accent);
+    padding-left: 12px;
+    margin-bottom: 18px;
+  }
+  h3 { color: var(--accent2); font-size: 1.05rem; margin: 18px 0 8px; }
+  p { color: var(--text); margin-bottom: 10px; }
+  .panel {
+    background: var(--bg2);
+    border: 2px solid var(--border);
+    padding: 20px 22px;
+    box-shadow: 4px 4px 0 rgba(0,0,0,.35);
+  }
+
+  /* ---------- 素材分类网格 ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--panel);
+    border: 2px solid var(--border);
+    padding: 14px 16px;
+    transition: transform .12s, border-color .12s;
+  }
+  .card:hover { transform: translate(-2px,-2px); border-color: var(--accent); }
+  .card .icon { font-size: 1.5rem; }
+  .card .name { font-weight: bold; margin: 6px 0 2px; }
+  .card .desc { font-size: .85rem; color: var(--muted); }
+  .card .files { font-size: .78rem; color: var(--accent2); margin-top: 6px; }
+
+  /* ---------- 目录树 ---------- */
+  pre.tree {
+    background: #14101f;
+    border: 2px solid var(--border);
+    padding: 16px;
+    overflow-x: auto;
+    font-size: .85rem;
+    color: var(--green);
+    line-height: 1.6;
+  }
+
+  /* ---------- 安全报告 ---------- */
+  .verdict {
+    display: inline-block;
+    background: rgba(143,209,79,.12);
+    border: 2px solid var(--green);
+    color: var(--green);
+    padding: 6px 18px;
+    font-weight: bold;
+    margin-bottom: 16px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  th, td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--panel); color: var(--accent2); white-space: nowrap; }
+  .ok { color: var(--green); font-weight: bold; }
+  .warn { color: var(--accent); font-weight: bold; }
+  .risk { color: var(--red); font-weight: bold; }
+  code {
+    background: #14101f;
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    font-size: .85em;
+    color: var(--green);
+  }
+  ul { padding-left: 22px; }
+  li { margin-bottom: 6px; }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: .85rem;
+    border-top: 2px solid var(--border);
+    padding-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>⚔ PixelSRPG-Forge ⚔</h1>
+    <p class="subtitle">像素SRPG工坊 —— 免费的策略角色扮演游戏像素素材库 + PNG 图标打包工具</p>
+    <div class="badges">
+      <span class="badge">📜 MIT License</span>
+      <span class="badge">🎮 SRPG / 战棋游戏</span>
+      <span class="badge">🗂 素材 30000+ 张</span>
+      <span class="badge">🛠 内含 Python 工具</span>
+    </div>
+  </header>
+
+  <!-- 仓库概览 -->
+  <section>
+    <h2>📖 仓库是什么？</h2>
+    <div class="panel">
+      <p>这是一个面向 <strong>策略角色扮演游戏（SRPG / 战棋游戏）</strong> 开发者的免费像素美术素材集合，
+      素材按用途分类存放在中文标注的文件夹中，并附带一个用 Python 编写的
+      <strong>PNG 图标合并工具（png_icon_packer.py）</strong>，可以把大量小图标打包成游戏引擎常用的
+      「精灵图 / 纹理图集（Sprite Sheet）」。</p>
+      <p>支持的游戏引擎：SRPG Studio（原生）、Godot、Unity、GameMaker Studio、RPG Maker，
+      以及任何支持 PNG/WAV 的引擎。</p>
+    </div>
+  </section>
+
+  <!-- 素材分类 -->
+  <section>
+    <h2>🎯 素材分类（仓库实际内容）</h2>
+    <div class="grid">
+      <div class="card"><div class="icon">🖼</div><div class="name">Asset_Packs_素材套图</div>
+        <div class="desc">成套素材包：像素地牢、盗贼地下室、城市、农场生活等</div>
+        <div class="files">4 个 zip 包</div></div>
+      <div class="card"><div class="icon">🏰</div><div class="name">Buildings_建筑场景</div>
+        <div class="desc">砂岩地牢场景地块</div>
+        <div class="files">Tiles-SandstoneDungeons.zip</div></div>
+      <div class="card"><div class="icon">👥</div><div class="name">Characters_角色人物</div>
+        <div class="desc">怪物角色精灵图</div>
+        <div class="files">monster.zip</div></div>
+      <div class="card"><div class="icon">🗺</div><div class="name">Terrain_地形地块</div>
+        <div class="desc">洞穴地形地块</div>
+        <div class="files">cave.png</div></div>
+      <div class="card"><div class="icon">🎯</div><div class="name">Skill_Icons_技能图标</div>
+        <div class="desc">MapleStory 风格技能图标（含预览图）</div>
+        <div class="files">zip + 2 张预览图</div></div>
+      <div class="card"><div class="icon">⚔</div><div class="name">Weapons_武器装备</div>
+        <div class="desc">MapleStory 风格武器装备图标</div>
+        <div class="files">zip + 预览图</div></div>
+      <div class="card"><div class="icon">📊</div><div class="name">UI_Elements_界面元素</div>
+        <div class="desc">道具 / 怪物图标等 UI 素材</div>
+        <div class="files">zip + 预览图</div></div>
+      <div class="card"><div class="icon">🛋</div><div class="name">Interior_Decoration_室内装饰</div>
+        <div class="desc">室内装饰图块</div>
+        <div class="files">Interior_1.png / Interior_2.png</div></div>
+      <div class="card"><div class="icon">🗂</div><div class="name">other_其他素材3万多张</div>
+        <div class="desc">31000+ 张像素小图标合集</div>
+        <div class="files">xs004 zip 大包</div></div>
+    </div>
+    <p style="margin-top:12px;color:var(--muted);font-size:.88rem">
+      ⚠ 注意：README 中列出的部分目录（Creatures_生物动物、Costumes_服装装扮、Skill_Effects_技能特效、
+      Sound_Effects_音效音乐、Examples_使用示例、Game_Assets_游戏素材）在当前仓库中<strong>并不存在</strong>，
+      README 描述与实际内容存在出入。</p>
+  </section>
+
+  <!-- 目录结构 -->
+  <section>
+    <h2>📁 实际目录结构</h2>
+    <pre class="tree">PixelSRPG-Forge/
+├── Asset_Packs_素材套图/       # 4 个成套素材 zip
+├── Buildings_建筑场景/         # 地牢场景 zip
+├── Characters_角色人物/        # monster.zip
+├── Interior_Decoration_室内装饰/
+├── Skill_Icons_技能图标/       # 技能图标 zip + 预览图
+├── Terrain_地形地块/           # cave.png
+├── UI_Elements_界面元素/       # UI 图标 zip + 预览图
+├── Weapons_武器装备/           # 武器图标 zip + 预览图
+├── other_其他素材3万多张/      # 31000+ 小图标 zip
+├── png_icon_packer.py          # ★ 唯一的代码文件：PNG 图标合并工具
+├── png_icon_packer_usage.md    # 工具使用文档
+├── README.md                   # 中英双语说明
+└── LICENSE                     # MIT</pre>
+  </section>
+
+  <!-- 工具介绍 -->
+  <section>
+    <h2>🛠 核心工具：PNG 图标合并器</h2>
+    <div class="panel">
+      <p><code>png_icon_packer.py</code> 是仓库中唯一的可执行代码，一个交互式命令行工具（依赖 Python 3.6+ 与 Pillow），
+      用于把大量 PNG 小图标合并成一张精灵图，并生成索引文件。</p>
+      <h3>三种工作模式</h3>
+      <ul>
+        <li><strong>模式 1 · 仅复制</strong>：校验并收集所有有效 PNG 到输出目录，自动处理同名冲突（追加序号）</li>
+        <li><strong>模式 2 · 仅合并</strong>：把 PNG 合并为精灵图 + 索引文件</li>
+        <li><strong>模式 3 · 先复制后合并</strong>：复制后用整理好的副本进行合并</li>
+      </ul>
+      <h3>主要功能</h3>
+      <ul>
+        <li>递归 / 非递归扫描文件夹中的 PNG，先用 <code>Image.verify()</code> 剔除损坏文件</li>
+        <li>自定义图标尺寸（LANCZOS 高质量缩放）或使用原尺寸</li>
+        <li>自定义每行图标数，或自动计算近似正方形排列</li>
+        <li>保留 RGBA 透明通道</li>
+        <li>生成 <code>_index.txt</code> 索引：记录每个图标的 <code>文件名: x,y,宽,高</code> 及完整源路径</li>
+      </ul>
+      <h3>快速上手</h3>
+      <p><code>pip install pillow</code> → <code>python png_icon_packer.py</code>，按提示输入即可。
+      详细说明见 <code>png_icon_packer_usage.md</code>。</p>
+    </div>
+  </section>
+
+  <!-- 安全分析 -->
+  <section>
+    <h2>🔒 安全分析报告</h2>
+    <div class="panel">
+      <span class="verdict">总体结论：仓库安全，无恶意代码，可直接使用 ✅</span>
+      <p>仓库以素材文件（zip / png）为主，唯一代码为 <code>png_icon_packer.py</code>（612 行，已逐行审查）。
+      未发现任何恶意行为。</p>
+
+      <h3>✅ 通过项</h3>
+      <table>
+        <tr><th>检查项</th><th>结果</th><th>说明</th></tr>
+        <tr><td>网络行为</td><td class="ok">安全</td><td>无网络请求、无数据传输，纯本地文件处理</td></tr>
+        <tr><td>危险函数</td><td class="ok">安全</td><td>无 <code>eval</code> / <code>exec</code> / <code>subprocess</code> / <code>os.system</code> / 反序列化</td></tr>
+        <tr><td>依赖</td><td class="ok">安全</td><td>仅依赖 Pillow（图像处理主流库）+ 标准库</td></tr>
+        <tr><td>文件写入</td><td class="ok">安全</td><td>写入目标完全由用户交互输入决定，无隐藏写入、无自启动/持久化</td></tr>
+        <tr><td>输入校验</td><td class="ok">良好</td><td>路径存在性、尺寸正整数、PNG 有效性均有校验；损坏 PNG 会被剔除</td></tr>
+        <tr><td>符号链接</td><td class="ok">安全</td><td><code>os.walk</code> 默认不跟随目录符号链接，不会意外遍历系统目录</td></tr>
+        <tr><td>凭据/密钥</td><td class="ok">安全</td><td>仓库中无任何密钥、Token、配置文件泄露</td></tr>
+      </table>
+
+      <h3>⚠ 低风险提示（非漏洞，建议知晓）</h3>
+      <table>
+        <tr><th>事项</th><th>等级</th><th>说明</th></tr>
+        <tr><td>解压炸弹风险</td><td class="warn">低</td>
+          <td>工具会打开用户指定的 PNG。处理<strong>来源不明</strong>的图片时，恶意构造的超大尺寸 PNG 可能消耗大量内存。
+          Pillow 默认对超过约 1.78 亿像素的图片会抛出 <code>DecompressionBombError</code>，已有一层防护；
+          建议保持 Pillow 为最新版本。</td></tr>
+        <tr><td>输出路径覆盖</td><td class="warn">低</td>
+          <td>输出文件路径由用户自己输入，若指定已有文件会被直接覆盖。属交互式工具的常规行为，输入路径时留意即可。</td></tr>
+        <tr><td>zip 素材来源</td><td class="warn">低</td>
+          <td>素材 zip 收集自互联网，建议解压后用杀毒软件常规扫描；解压工具请使用正规软件以防路径穿越类问题。</td></tr>
+        <tr><td>Pillow 未锁定版本</td><td class="warn">提示</td>
+          <td>文档只写 <code>pip install pillow</code>，未指定版本。历史版本 Pillow 曾有图像解码 CVE，建议安装最新版。</td></tr>
+      </table>
+
+      <h3>📜 版权风险（比代码漏洞更值得关注）</h3>
+      <ul>
+        <li>作者已声明：素材来自互联网下载与商业购买，<strong>版权状态不明</strong>，仓库仅供分享。</li>
+        <li>部分素材明确标注为 <strong>MapleStory（冒险岛）</strong> 风格，可能涉及 Nexon 的商业版权。</li>
+        <li><span class="risk">商业项目请勿直接使用这些素材</span>，建议仅作学习参考 / 占位图，正式发布前替换为授权素材。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 快速开始 -->
+  <section>
+    <h2>🚀 快速开始</h2>
+    <div class="panel">
+      <ul>
+        <li><strong>取素材</strong>：按需进入对应中文目录，解压 zip 或直接用预览图挑选</li>
+        <li><strong>打包图标</strong>：<code>pip install pillow</code> 后运行 <code>python png_icon_packer.py</code>，选择模式 2 合并图标</li>
+        <li><strong>导入引擎</strong>：精灵图 + <code>_index.txt</code> 索引可直接用于 Godot / Unity / RPG Maker 等的图集切割</li>
+        <li><strong>音效补充</strong>：README 推荐了免费商用音效库 <code>gdc.sonniss.com</code>（7.4GB，免署名）</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    PixelSRPG-Forge · MIT License（仅指仓库组织结构）· 素材版权请自行核实<br>
+    本页面由仓库安全分析任务自动生成
+  </footer>
+
+</div>
+</body>
+</html>
